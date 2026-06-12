@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffb6c1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:white;
+    animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+/* Sobre */
+.sobre{
+    width:340px;
+    height:240px;
+    background:#ff6b81;
+    position:relative;
+    cursor:pointer;
+    border-radius:0 0 12px 12px;
+    z-index:10;
+}
+
+.tapa{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #ff4757;
+    transform-origin:top;
+    transition:1s;
+}
+
+.carta{
+    position:absolute;
+    width:300px;
+    height:420px;
+    background:white;
+    left:20px;
+    top:20px;
+    border-radius:12px;
+    padding:15px;
+    box-sizing:border-box;
+    transition:1s;
+    text-align:center;
+    overflow:auto;
+}
+
+.abierto .tapa{
+    transform:rotateX(180deg);
+}
+
+.abierto .carta{
+    transform:translateY(-250px);
+}
+
+.botones{
+    display:none;
+    margin-top:10px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ff6b81;
+    color:white;
+    font-size:14px;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#mensaje{
+    margin-top:15px;
+    color:#444;
+    text-align:left;
+    white-space:pre-line;
+    max-height:220px;
+    overflow-y:auto;
+}
+
+h2{
+    color:#ff4757;
+}
+</style>
+</head>
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+
+    <div class="tapa"></div>
+
+    <div class="carta">
+
+        <h2>💌 Para Ti</h2>
+
+        <p>Haz clic en el sobre para abrir tu carta.</p>
+
+        <div class="botones" id="botones">
+
+            <button type="button" onclick="mostrar(1)">
+                😢 Ábreme cuando estés triste
+            </button>
+
+            <button type="button" onclick="mostrar(2)">
+                🌙 Ábreme cuando te sientas sola
+            </button>
+
+            <button type="button" onclick="mostrar(3)">
+                🎮 Ábreme si algún día te aburres
+            </button>
+
+            <button type="button" onclick="mostrar(4)">
+                ❤️ Ábreme si quieres escuchar algo lindo
+            </button>
+
+        </div>
+
+        <div id="mensaje"></div>
+
+    </div>
+</div>
+
+<script>
+
+function abrirCarta(){
+    document.querySelector('.sobre').classList.add('abierto');
+    document.getElementById('botones').style.display = 'block';
+}
+
+function mostrar(num){
+
+let texto = "";
+
+switch(num){
+
+case 1:
+texto = `💌 Cuando estés triste:
+
+Recuerda que siempre estare para ti, siempre tratare de estar junto abti en esos momento en que sientes que se te viene el mundo encima, que creas que no vala la pena nada de lo que estas pasando, pero sabes, cuando este asi hablame, quiero animarte, tal vez mimarte hasta que te animes y rias un poco, quiero ver esa sonrisa tan bonita que tienes,
+que sepas que aunque no sea algo tuyo romanticamente, me puedo poner el ese papel un rato y tratarte lo mejor que pueda. Tal vez me pase de confianza contigo pero es algo que me gustaria hacer, por el siemple de ser tu. 🌷`;
+break;
+
+case 2:
+texto = `💌 Cuando te sientas sola:
+
+Aunque a veces parezca que nadie entiende lo que sientes, nunca olvides que hay personas que se preocupan por ti.
+
+Y entre ellas estoy yo. Quizás no pueda resolver todos tus problemas, pero siempre me alegrará escucharte, hablar contigo o simplemente acompañarte, incluso en silencio.
+Que sepas que estoy aquí para ti, sin importar lo que suceda. Puede que no sea el mejor dando animos pero siempre trataré de ayudarte. ❤️`;
+break;
+
+case 3:
+texto = `💌 Si algún día te aburres:
+
+Tengo una teoría: el mundo es mucho más interesante cuando tú estás en él. 😄
+
+✨ Piensa en tres cosas que te hagan sonreír.
+🎵 Escucha una canción que te guste.
+🌸 Recuerda un momento bonito que hayas vivido.
+
+Y si nada funciona... siempre puedes mandarme un mensaje. 😊`;
+break;
+
+case 4:
+texto = `💌 Si quieres escuchar algo lindo:
+
+Tal vez ya alguien te haya dicho que eres increíble, pero quiero que lo sepas: eres una persona maravillosa y mereces todo el amor del mundo.
+Una persona que siempre agradezco que este en mi vda, que allas llego en mi historia, por que a pesar de los años siempre te tengo en mente, recordando los bonitos recuerdos
+. Aveces te digo que me da envidia, y eso que me da envidia, es ver como compartes todo tu cariño, todo de tu ser con esa persona, yo se que no merezco nada de es0,
+por eso es que avaces solo me gusta apreciar tu felicidad. Y digo oajala que ella sea feliz con alguien que de verdad te quiera, de esa forma que ya pude vivir. ❤️🌹`;
+break;
+}
+
+document.getElementById("mensaje").innerText = texto;
+}
+
+/* Corazones flotando */
+for(let i = 0; i < 40; i++){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
